@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briefly — AI YouTube Summarizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <!-- Logo -->
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#FF0000"/>
+          <path d="M13 10.5L22 16L13 21.5V10.5Z" fill="white"/>
+          <rect x="7" y="14" width="4" height="4" rx="1" fill="white" opacity="0.7"/>
+        </svg>
+      </div>
+      <span class="logo-text">Briefly</span>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+        <span>Shorts</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3H4v6h6V3zm0 8H4v6h6v-6zm8-8h-6v6h6V3zm0 8h-6v6h6v-6z"/></svg>
+        <span>Subscriptions</span>
+      </a>
+    </nav>
+
+    <!-- Divider -->
+    <div class="sidebar-divider"></div>
+
+    <!-- History -->
+    <div class="history-section">
+      <div class="history-header">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+        <span>History</span>
+      </div>
+      <ul class="history-list" id="historyList">
+        <li class="history-empty">No summaries yet</li>
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<main class="main-content">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle sidebar">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+    <div class="topbar-logo">
+      <svg viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="#FF0000"/><path d="M8 6.5L14.5 10L8 13.5V6.5Z" fill="white"/></svg>
+      <span>Briefly</span>
+    </div>
+    <div class="creator-text">Made by Muhammad Hussnain</div>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Hero / Input Area ── -->
+  <section class="hero-section">
+    <div class="hero-text">
+      <h1 class="hero-title">Summarize any YouTube video<span class="accent">.</span></h1>
+      <p class="hero-sub">Paste a link. Get a smart, structured summary instantly.</p>
+    </div>
+
+    <div class="input-card">
+      <div class="input-row">
+        <div class="url-input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <input
+            type="url"
+            id="urlInput"
+            class="url-input"
+            placeholder="https://www.youtube.com/watch?v=..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="clear-btn" id="clearBtn" aria-label="Clear" style="display:none">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+        <button class="summarize-btn" id="summarizeBtn">
+          <span class="btn-text">Summarize</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Video Preview (loads on URL entry) -->
+      <div class="video-preview" id="videoPreview" style="display:none">
+        <div class="thumb-wrap">
+          <img class="thumb-img" id="thumbImg" src="" alt="thumbnail" />
+          <div class="thumb-play">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-meta">
+          <p class="video-title" id="videoTitle">—</p>
+          <p class="video-channel" id="videoChannel">—</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Loading ── -->
+  <section class="loading-section" id="loadingSection" style="display:none">
+    <div class="loader-card">
+      <div class="spinner-ring">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" stroke-width="6" stroke="url(#grad)" fill="none" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF0000"/>
+              <stop offset="50%" stop-color="#FF6B35"/>
+              <stop offset="100%" stop-color="#FF0000" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="loader-text">
+        <p class="loader-title">AI is analyzing the video</p>
+        <div class="loader-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="loader-steps" id="loaderSteps">
+        <div class="step" id="step1"><span class="step-dot"></span> Fetching transcript…</div>
+        <div class="step" id="step2"><span class="step-dot"></span> Analyzing content…</div>
+        <div class="step" id="step3"><span class="step-dot"></span> Generating summary…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Summary Output ── -->
+  <section class="summary-section" id="summarySection" style="display:none">
+    <div class="summary-card">
+      <!-- Summary video header -->
+      <div class="summary-header">
+        <img class="summary-thumb" id="summaryThumb" src="" alt=""/>
+        <div class="summary-meta">
+          <h2 class="summary-title" id="summaryTitle">—</h2>
+          <p class="summary-channel" id="summaryChannel">—</p>
+        </div>
+        <button class="copy-btn" id="copyBtn" title="Copy summary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+
+      <!-- Summary body -->
+      <div class="summary-body" id="summaryBody"></div>
+
+      <!-- Footer actions -->
+      <div class="summary-footer">
+        <span class="summary-stat" id="summaryStat"></span>
+        <button class="new-btn" id="newBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 11H7.83l4.88-4.88c.39-.39.39-1.03 0-1.42-.39-.39-1.02-.39-1.41 0l-6.59 6.59c-.39.39-.39 1.02 0 1.41l6.59 6.59c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L7.83 13H19c.55 0 1-.45 1-1s-.45-1-1-1z"/></svg>
+          Summarize another
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Error ── -->
+  <div class="error-toast" id="errorToast" style="display:none">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    <span id="errorMsg">Something went wrong.</span>
+    <button onclick="document.getElementById('errorToast').style.display='none'">✕</button>
+  </div>
+
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
